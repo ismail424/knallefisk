@@ -56,7 +56,7 @@ const ORDER_FAQ = [
     },
     {
         q: 'Hur långt i förväg ska jag beställa?',
-        a: 'Helst senast dagen innan. Inför helger och högtider som midsommar, kräftskiva och jul är det smart att beställa några dagar tidigare.',
+        a: 'Helst senast dagen innan. Inför helger och högtider som midsommar, kräftskiva och nyår är det smart att beställa några dagar tidigare.',
     },
     {
         q: 'Kan jag beställa skaldjursplatå eller större mängder?',

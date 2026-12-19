@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Box, Card, Container, Typography } from '@mui/material';
-import { ArrowForward, CelebrationOutlined } from '@mui/icons-material';
+import { ArrowForward, EventAvailableOutlined } from '@mui/icons-material';
 import { HOLIDAY_HOURS, STORES, Store, holidayDays, holidayHoursActive, stockholmDate } from '@/lib/site';
 import { BRAND } from '@/theme';
 import Reveal from './Reveal';
@@ -42,11 +42,6 @@ function HolidayDayList({ store }: { store: Store }) {
                     >
                         <Typography sx={{ fontSize: '0.92rem', fontWeight: isToday ? 700 : 500, color: BRAND.ink }}>
                             {day.label}
-                            {day.note && (
-                                <Typography component="span" sx={{ ml: 0.75, fontSize: '0.85rem', color: BRAND.coralDark, fontWeight: 600 }}>
-                                    {day.note}
-                                </Typography>
-                            )}
                         </Typography>
                         <Typography
                             sx={{
@@ -108,10 +103,10 @@ export function HolidayHoursBadge() {
                     textTransform: 'uppercase',
                 }}
             >
-                God jul
+                Just nu
             </Box>
             <span>
-                Se våra <strong>julöppettider</strong>
+                <strong>Vi har extra öppet</strong> – se tiderna
             </span>
             <ArrowForward className="holiday-arrow" sx={{ fontSize: '1rem', transition: 'transform 0.2s ease' }} />
         </Box>
@@ -134,8 +129,8 @@ export function HolidayHoursSection() {
                 <Reveal>
                     <Card sx={{ p: { xs: 3, sm: 4, md: 6 } }}>
                         <Typography variant="overline" sx={{ color: BRAND.coralDark, display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-                            <CelebrationOutlined sx={{ fontSize: '1.1rem' }} />
-                            God jul från Knallefisk
+                            <EventAvailableOutlined sx={{ fontSize: '1.1rem' }} />
+                            Just nu hos Knallefisk
                         </Typography>
                         <Typography
                             id="holiday-hours-heading"
@@ -146,7 +141,7 @@ export function HolidayHoursSection() {
                             {HOLIDAY_HOURS.title}
                         </Typography>
                         <Typography sx={{ color: BRAND.muted, fontSize: { xs: '1rem', md: '1.05rem' }, mb: { xs: 3, md: 4 }, maxWidth: 620 }}>
-                            Vi har extra öppet inför julen. Beställ gärna i förväg så står din fisk och dina
+                            Här är våra öppettider de närmaste dagarna. Beställ gärna i förväg så står din fisk och dina
                             skaldjur packade och klara när du kommer.
                         </Typography>
                         <Box
@@ -191,7 +186,7 @@ export function HolidayHoursNotice({ store }: { store: Store }) {
                     color: BRAND.coralDark,
                 }}
             >
-                <CelebrationOutlined sx={{ fontSize: '1.1rem' }} />
+                <EventAvailableOutlined sx={{ fontSize: '1.1rem' }} />
                 {HOLIDAY_HOURS.title}
             </Typography>
             <HolidayDayList store={store} />

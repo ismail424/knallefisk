@@ -174,12 +174,12 @@ export const STORES: Store[] = [
  * everything falls back to the normal hours on its own.
  */
 export const HOLIDAY_HOURS = {
-  title: 'Julöppettider',
+  title: 'Vi har extra öppet',
   /** First and last date, inclusive, YYYY-MM-DD */
   from: '2026-12-20',
   to: '2026-12-24',
   /** Id of the home-page section, for the hero badge link */
-  anchor: 'juloppettider',
+  anchor: 'extra-oppettider',
 } as const;
 
 const DAY_NAMES = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'];
@@ -196,14 +196,13 @@ export function holidayHoursActive(now: Date = new Date()): boolean {
 }
 
 /** The holiday dates with display labels, e.g. "Söndag 20 dec". */
-export function holidayDays(store: Store): Array<{ date: string; label: string; note?: string; hours: string | null }> {
+export function holidayDays(store: Store): Array<{ date: string; label: string; hours: string | null }> {
   return Object.entries(store.holidayHours ?? {})
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, hours]) => {
       const d = new Date(`${date}T12:00:00Z`);
       const label = `${DAY_NAMES[d.getUTCDay()]} ${d.getUTCDate()} ${MONTH_NAMES[d.getUTCMonth()]}`;
-      const note = date.endsWith('-12-24') ? 'Julafton' : date.endsWith('-12-31') ? 'Nyårsafton' : undefined;
-      return { date, label, note, hours };
+      return { date, label, hours };
     });
 }
 
