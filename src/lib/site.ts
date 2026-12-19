@@ -137,6 +137,8 @@ export const STORES: Store[] = [
       '2026-12-22': '10:00–18:00',
       '2026-12-23': '10:00–18:00',
       '2026-12-24': '10:00–14:00',
+      '2026-12-25': null,
+      '2026-12-26': null,
     },
     alternateNames: ['Knalle Fisk Skene'],
     geo: { latitude: 57.4861, longitude: 12.648 },
@@ -177,7 +179,7 @@ export const HOLIDAY_HOURS = {
   title: 'Vi har extra öppet',
   /** First and last date, inclusive, YYYY-MM-DD */
   from: '2026-12-20',
-  to: '2026-12-24',
+  to: '2026-12-26',
   /** Id of the home-page section, for the hero badge link */
   anchor: 'extra-oppettider',
 } as const;
