@@ -41,7 +41,7 @@ const USPS = [
     {
         icon: SailingOutlined,
         image: '/img/foto/auktionen.webp',
-        alt: 'Lådor med färsk fisk och havskräftor på is på fiskauktionen',
+        alt: 'Rader av vita fisklådor med färsk fisk på is i en ljus auktionshall',
         title: 'Direkt från auktionen',
         text: 'Vi köper in fisk och skaldjur på Göteborgs fiskauktion – dagsfärskt över hela disken.',
     },
@@ -54,8 +54,8 @@ const USPS = [
     },
     {
         icon: ShoppingBasketOutlined,
-        image: '/img/foto/bestallning.webp',
-        alt: 'Färdigpackad fiskbeställning i papper med räkor och citroner på disken',
+        image: '/img/foto/krabba.webp',
+        alt: 'Nykokta krabbor på krossad is',
         title: 'Beställ online – hämta i butik',
         text: 'Lägg din beställning på webben så står den packad och klar när du kommer till butiken.',
     },
@@ -63,22 +63,22 @@ const USPS = [
 
 const JOURNEY = [
     {
-        image: '/img/illustrationer/havet.webp',
-        alt: 'Illustration av en fiskebåt på havet i gryningen',
+        image: '/img/foto/makrill.webp',
+        alt: 'Hel färsk makrill sida vid sida på krossad is',
         step: 'Havet',
         title: 'Fångad i Nordsjön & Skagerrak',
         text: 'Fiskebåtarna från västkusten landar sin fångst tidigt på morgonen – så färskt det bara går.',
     },
     {
-        image: '/img/illustrationer/auktionen.webp',
-        alt: 'Illustration av Göteborgs fiskauktion med lådor av fisk och havskräftor',
+        image: '/img/foto/torsk.webp',
+        alt: 'Hel färsk torsk på is i en vit fisklåda på fiskauktionen',
         step: 'Auktionen',
         title: 'Handplockat på Göteborgs fiskauktion',
         text: 'Vi är på plats och väljer själva ut fisken och skaldjuren. Bara det bästa följer med hem.',
     },
     {
-        image: '/img/illustrationer/butiken.webp',
-        alt: 'Illustration av Knallefisks fiskdisk med lax, räkor, krabba och musslor',
+        image: '/img/foto/blandat.webp',
+        alt: 'Torsk, makrill, lax, räkor, havskräftor och krabba på krossad is',
         step: 'Disken',
         title: 'I vår disk i Borås & Skene',
         text: 'Samma dag ligger fångsten på is i disken – redo att bli middag, räkmacka eller helgens fest.',
@@ -87,26 +87,26 @@ const JOURNEY = [
 
 const IDEAS = [
     {
-        src: '/img/foto/skaldjursplata.webp',
-        alt: 'Skaldjursplatå med räkor, krabba, havskräftor, musslor och ostron',
+        src: '/img/foto/skaldjur.webp',
+        alt: 'Räkor, havskräftor, krabba, ostron och musslor på krossad is',
         title: 'Skaldjursplatå till festen',
         text: 'Räkor, krabba, havskräftor och musslor – berätta hur många ni blir så sätter vi ihop den.',
     },
     {
-        src: '/img/foto/rakmacka.webp',
-        alt: 'Räkmacka med handskalade räkor, ägg, majonnäs och dill',
-        title: 'Klassisk räkmacka',
-        text: 'Handskalade räkor, ägg och en klick majonnäs. Enkelt, och alltid lika gott.',
+        src: '/img/foto/rakor.webp',
+        alt: 'Nykokta räkor med skal på krossad is',
+        title: 'Räkor till räkmackan',
+        text: 'Nykokta räkor, med skal eller handskalade. Enkelt, och alltid lika gott.',
     },
     {
         src: '/img/foto/havskraftor.webp',
-        alt: 'Färska havskräftor på is med citron och dill',
+        alt: 'Färska havskräftor i rader på krossad is',
         title: 'Havskräftor',
         text: 'Västkustens finaste skaldjur – perfekta att grilla, koka eller servera kalla.',
     },
     {
-        src: '/img/foto/gravadlax.webp',
-        alt: 'Gravad lax med hovmästarsås, dill och rågbröd',
+        src: '/img/foto/lax.webp',
+        alt: 'Laxsida och laxfiléer på krossad is',
         title: 'Lax till gravning',
         text: 'Fin laxfilé som blir hemmagjord gravad lax med hovmästarsås.',
     },

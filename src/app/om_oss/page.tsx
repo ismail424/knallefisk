@@ -36,26 +36,26 @@ const VALUES = [
 
 const PHOTO_STORY = [
     {
-        src: '/img/foto/hamnen.webp',
-        alt: 'Fiskebåtar vid kaj i en västkusthamn i gryningen',
-        title: 'Hamnen',
+        src: '/img/foto/makrill.webp',
+        alt: 'Hel färsk makrill sida vid sida på krossad is',
+        title: 'Fångsten',
         text: 'Västkustens fiskebåtar landar fångsten tidigt på morgonen.',
     },
     {
         src: '/img/foto/auktionen.webp',
-        alt: 'Lådor med färsk torsk och havskräftor på is på en fiskauktion',
+        alt: 'Rader av vita fisklådor med färsk fisk på is i en ljus auktionshall',
         title: 'Auktionen',
         text: 'På Göteborgs fiskauktion väljer vi själva ut det bästa.',
     },
     {
-        src: '/img/foto/filea.webp',
-        alt: 'Händer som filéar en hel färsk lax på en skärbräda',
+        src: '/img/foto/lax.webp',
+        alt: 'Laxsida och laxfiléer på krossad is',
         title: 'Hantverket',
         text: 'Vi rensar, filéar och portionerar efter dina önskemål.',
     },
     {
-        src: '/img/foto/fiskdisk.webp',
-        alt: 'Laxfilé, torskrygg och hel makrill på krossad is i en fiskdisk',
+        src: '/img/foto/blandat.webp',
+        alt: 'Torsk, makrill, lax, räkor, havskräftor och krabba på krossad is',
         title: 'Disken',
         text: 'Samma dag ligger allt på is – färska fisken över hela disken.',
     },
@@ -68,7 +68,7 @@ export default function OmOssPage() {
                 overline="Vår historia"
                 title="Om Knallefisk"
                 subtitle={`Familjeägd fiskhandel sedan ${FOUNDED_YEAR} – med färska fisken över hela disken och hjärtat i Sjuhärad.`}
-                image="/img/foto/hamnen.webp"
+                image="/img/foto/auktionen.webp"
             />
 
             {/* Story */}
