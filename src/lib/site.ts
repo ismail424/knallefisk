@@ -35,6 +35,8 @@ export interface Store {
   hours: DayHours[];
   /** Compact one-line summary for footer and cards */
   hoursSummary: string;
+  /** Dated exceptions to `hours` during HOLIDAY_HOURS, keyed by YYYY-MM-DD */
+  holidayHours?: Record<string, string | null>;
   /** Other names the store goes by (e.g. on its Google Business Profile) */
   alternateNames?: string[];
   /** The store's Google Maps listing, linked from structured data as sameAs */
@@ -74,6 +76,13 @@ export const STORES: Store[] = [
       { day: 'Söndag', hours: null },
     ],
     hoursSummary: 'Tis–Tor 10–18 · Fre 10–19 · Lör 10–15',
+    holidayHours: {
+      '2026-12-20': '10:00–16:00',
+      '2026-12-21': '10:00–18:00',
+      '2026-12-22': '10:00–18:00',
+      '2026-12-23': '10:00–18:00',
+      '2026-12-24': '10:00–14:00',
+    },
     alternateNames: ['Knalle Fisk', 'Knalle Fisk Borås'],
     // Google Business Profile "Knalle Fisk", Ålgårdsvägen 3 (cid from the map embed below)
     googleMapsUrl: 'https://maps.google.com/?cid=2112591970764158941',
@@ -122,6 +131,13 @@ export const STORES: Store[] = [
       { day: 'Söndag', hours: null },
     ],
     hoursSummary: 'Tor 10–18 · Fre 10–19 · Lör 10–15',
+    holidayHours: {
+      '2026-12-20': null,
+      '2026-12-21': '10:00–18:00',
+      '2026-12-22': '10:00–18:00',
+      '2026-12-23': '10:00–18:00',
+      '2026-12-24': '10:00–14:00',
+    },
     alternateNames: ['Knalle Fisk Skene'],
     geo: { latitude: 57.4861, longitude: 12.648 },
     mapEmbed:
@@ -150,6 +166,58 @@ export const STORES: Store[] = [
     ],
   },
 ];
+
+/**
+ * Seasonal opening hours that replace the weekly schedule on the listed
+ * dates (each store's `holidayHours`). Shown on the home page, next to the
+ * weekly tables and in structured data until `to` has passed; after that
+ * everything falls back to the normal hours on its own.
+ */
+export const HOLIDAY_HOURS = {
+  title: 'Julöppettider',
+  /** First and last date, inclusive, YYYY-MM-DD */
+  from: '2026-12-20',
+  to: '2026-12-24',
+  /** Id of the home-page section, for the hero badge link */
+  anchor: 'juloppettider',
+} as const;
+
+const DAY_NAMES = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'];
+const MONTH_NAMES = ['jan', 'feb', 'mars', 'april', 'maj', 'juni', 'juli', 'aug', 'sep', 'okt', 'nov', 'dec'];
+
+/** Today's date in Swedish time as YYYY-MM-DD. */
+export function stockholmDate(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(now);
+}
+
+/** Whether the holiday hours are still relevant (today or upcoming). */
+export function holidayHoursActive(now: Date = new Date()): boolean {
+  return stockholmDate(now) <= HOLIDAY_HOURS.to;
+}
+
+/** The holiday dates with display labels, e.g. "Söndag 20 dec". */
+export function holidayDays(store: Store): Array<{ date: string; label: string; note?: string; hours: string | null }> {
+  return Object.entries(store.holidayHours ?? {})
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, hours]) => {
+      const d = new Date(`${date}T12:00:00Z`);
+      const label = `${DAY_NAMES[d.getUTCDay()]} ${d.getUTCDate()} ${MONTH_NAMES[d.getUTCMonth()]}`;
+      const note = date.endsWith('-12-24') ? 'Julafton' : date.endsWith('-12-31') ? 'Nyårsafton' : undefined;
+      return { date, label, note, hours };
+    });
+}
+
+/** schema.org specialOpeningHoursSpecification for a store's holiday hours. */
+export function specialHoursSpec(store: Store) {
+  return holidayDays(store).map(({ date, hours }) => ({
+    '@type': 'OpeningHoursSpecification',
+    validFrom: date,
+    validThrough: date,
+    // schema.org: opens and closes both 00:00 means closed that day
+    opens: hours ? hours.split('–')[0] : '00:00',
+    closes: hours ? hours.split('–')[1] : '00:00',
+  }));
+}
 
 /**
  * Next.js replaces (not merges) a page-level `openGraph` object, so every
@@ -217,7 +285,14 @@ export function storeStatus(store: Store, now: Date = new Date()): { open: boole
     return h * 60 + m;
   };
 
-  const today = store.hours[dayIndex]?.hours;
+  // Holiday hours override the weekly schedule on their dates
+  const hoursOn = (offset: number) => {
+    const date = stockholmDate(new Date(now.getTime() + offset * 86_400_000));
+    const special = store.holidayHours?.[date];
+    return special !== undefined ? special : store.hours[(dayIndex + offset) % 7].hours;
+  };
+
+  const today = hoursOn(0);
   if (today) {
     const [opens, closes] = today.split('–');
     if (minutes >= toMinutes(opens) && minutes < toMinutes(closes)) {
@@ -229,10 +304,10 @@ export function storeStatus(store: Store, now: Date = new Date()): { open: boole
   }
 
   for (let offset = 1; offset <= 7; offset++) {
-    const day = store.hours[(dayIndex + offset) % 7];
-    if (day.hours) {
-      const opens = day.hours.split('–')[0].replace(':00', '');
-      const when = offset === 1 ? 'imorgon' : day.day.toLowerCase();
+    const hours = hoursOn(offset);
+    if (hours) {
+      const opens = hours.split('–')[0].replace(':00', '');
+      const when = offset === 1 ? 'imorgon' : store.hours[(dayIndex + offset) % 7].day.toLowerCase();
       return { open: false, label: `Öppnar ${when} ${opens}` };
     }
   }

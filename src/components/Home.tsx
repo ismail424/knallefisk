@@ -33,7 +33,7 @@ import StoreHeader from './StoreHeader';
 import BackgroundVideo from './BackgroundVideo';
 import Reveal from './Reveal';
 import Faq from './Faq';
-import { KARP_OFFER, KarpHeroBadge, KarpOfferSection } from './KarpOffer';
+import { HolidayHoursBadge, HolidayHoursSection } from './HolidayHours';
 
 const WHITE = '#ffffff';
 
@@ -229,7 +229,7 @@ const Home = () => {
                         />
                     </Box>
 
-                    {KARP_OFFER.active && <KarpHeroBadge />}
+                    <HolidayHoursBadge />
 
                     <Typography
                         component="h1"
@@ -337,8 +337,8 @@ const Home = () => {
                 </Box>
             </Box>
 
-            {/* ============ Levande karp (seasonal offer) ============ */}
-            {KARP_OFFER.active && <KarpOfferSection />}
+            {/* ============ Julöppettider (seasonal hours) ============ */}
+            <HolidayHoursSection />
 
             {/* ============ USP band ============ */}
             <Box sx={{ backgroundColor: BRAND.sand, py: { xs: 6, md: 9 }, position: 'relative', overflow: 'hidden' }}>
