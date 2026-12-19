@@ -29,7 +29,6 @@ import { BRAND } from '@/theme';
 import PageHero from './PageHero';
 import Faq from './Faq';
 import SectionHeading from './SectionHeading';
-import { KARP_OFFER, KarpOrderCard, mentionsKarp } from './KarpOffer';
 
 const STEPS = [
     { title: 'Skicka din beställning', text: 'Skriv vad du vill ha och välj butik och dag.' },
@@ -132,14 +131,6 @@ const Order = () => {
     useEffect(() => {
         setToday(new Date().toISOString().split('T')[0]);
         setStatuses(Object.fromEntries(STORES.map((s) => [s.id, storeStatus(s)])));
-        // "Beställ levande karp" on the home page links here with ?vara=karp
-        if (KARP_OFFER.active && new URLSearchParams(window.location.search).get('vara') === 'karp') {
-            setFormData((current) =>
-                mentionsKarp(current.message)
-                    ? current
-                    : { ...current, message: appendLine(current.message, KARP_OFFER.orderLine) }
-            );
-        }
     }, []);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -184,13 +175,6 @@ const Order = () => {
             ...current,
             message: appendLine(current.message, item),
         }));
-    };
-
-    const karpAdded = mentionsKarp(formData.message);
-
-    const addKarp = () => {
-        if (!karpAdded) addItem(KARP_OFFER.orderLine);
-        document.getElementById('order-message')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
     const startNewOrder = () => {
@@ -263,8 +247,6 @@ const Order = () => {
             />
 
             <Container maxWidth="lg" sx={{ pb: { xs: 7, md: 10 } }}>
-                {KARP_OFFER.active && <KarpOrderCard added={karpAdded} onAdd={addKarp} />}
-
                 <Box
                     sx={{
                         display: 'grid',

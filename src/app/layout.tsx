@@ -4,7 +4,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import MUIThemeProvider from "../components/ThemeProvider";
-import { SITE_URL, SITE_NAME, TAGLINE, STORES, CONTACT_EMAILS, FOUNDED_YEAR } from "../lib/site";
+import { SITE_URL, SITE_NAME, TAGLINE, STORES, CONTACT_EMAILS, FOUNDED_YEAR, specialHoursSpec } from "../lib/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -155,6 +155,7 @@ const structuredData = {
       hasMap: store.googleMapsUrl ?? store.directionsUrl,
       areaServed: ["Borås", "Skene", "Mark", "Sjuhärad"],
       openingHoursSpecification: store.openingHoursSpec,
+      ...(store.holidayHours && { specialOpeningHoursSpecification: specialHoursSpec(store) }),
       priceRange: "$$",
       currenciesAccepted: "SEK",
       potentialAction: {
