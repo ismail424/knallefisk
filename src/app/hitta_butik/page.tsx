@@ -13,7 +13,6 @@ const HittaButik = () => {
     return (
         <Box sx={{ backgroundColor: BRAND.sand }}>
             <PageHero
-                overline="Här finns vi"
                 title="Hitta till våra butiker"
                 subtitle="Två butiker i Sjuhärad – samma färska fisk och samma familj bakom disken. Välkommen in!"
                 image="/img/store_front.webp"

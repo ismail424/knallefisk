@@ -123,7 +123,7 @@ export function HolidayHoursSection() {
             component="section"
             id={HOLIDAY_HOURS.anchor}
             aria-labelledby="holiday-hours-heading"
-            sx={{ backgroundColor: BRAND.sand, pt: { xs: 5, md: 8 }, scrollMarginTop: { xs: 72, md: 88 } }}
+            sx={{ backgroundColor: BRAND.sand, py: { xs: 5, md: 8 }, scrollMarginTop: { xs: 72, md: 88 } }}
         >
             <Container maxWidth="lg">
                 <Reveal>

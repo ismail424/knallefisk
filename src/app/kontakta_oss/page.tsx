@@ -71,7 +71,6 @@ export default function KontaktaOssPage() {
     return (
         <Box sx={{ backgroundColor: BRAND.sand }}>
             <PageHero
-                overline="Vi finns här"
                 title="Kontakta oss"
                 subtitle="Undrar du vad som finns i disken idag, eller vill du göra en större beställning? Hör av dig – vi hjälper gärna till."
                 image="/img/bild7.webp"

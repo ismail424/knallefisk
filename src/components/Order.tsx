@@ -241,7 +241,6 @@ const Order = () => {
     return (
         <Box sx={{ backgroundColor: BRAND.sand }}>
             <PageHero
-                overline="Beställ & hämta"
                 title="Beställ online"
                 subtitle="Skriv vad du vill ha, så packar vi det färskt till din hämtningsdag. Du betalar i butiken."
             />
@@ -531,7 +530,6 @@ const Order = () => {
             <Box sx={{ backgroundColor: '#fff', py: { xs: 7, md: 10 } }}>
                 <Container maxWidth="md">
                     <SectionHeading
-                        overline="Frågor & svar"
                         title="Vanliga frågor om att beställa"
                         subtitle="Hittar du inte svaret? Ring närmaste butik så hjälper vi dig."
                     />

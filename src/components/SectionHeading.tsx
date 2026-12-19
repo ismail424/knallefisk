@@ -1,22 +1,17 @@
 'use client';
 
 import { Box, Typography } from '@mui/material';
-import { HeadingRule } from './decor';
 import { BRAND } from '@/theme';
 
 interface SectionHeadingProps {
-    overline: string;
     title: string;
     subtitle?: string;
 }
 
-/** Centered section opener (overline + h2 + optional subtitle + rule). */
-export default function SectionHeading({ overline, title, subtitle }: SectionHeadingProps) {
+/** Centered section opener (h2 + optional subtitle). */
+export default function SectionHeading({ title, subtitle }: SectionHeadingProps) {
     return (
         <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
-            <Typography variant="overline" sx={{ color: BRAND.tealDark, display: 'block', mb: 1 }}>
-                {overline}
-            </Typography>
             <Typography variant="h2" component="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.25rem' } }}>
                 {title}
             </Typography>
@@ -33,7 +28,6 @@ export default function SectionHeading({ overline, title, subtitle }: SectionHea
                     {subtitle}
                 </Typography>
             )}
-            <HeadingRule />
         </Box>
     );
 }

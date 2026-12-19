@@ -1,11 +1,9 @@
 'use client';
 
 import { Box, Container, Typography } from '@mui/material';
-import { HeadingRule } from './decor';
 import { BRAND } from '@/theme';
 
 interface PageHeroProps {
-    overline: string;
     title: string;
     subtitle?: string;
     /** Optional photo background — renders the dark variant with white text. */
@@ -13,7 +11,7 @@ interface PageHeroProps {
 }
 
 /** Shared page opener: every subpage starts with the same band, optionally photo-backed. */
-export default function PageHero({ overline, title, subtitle, image }: PageHeroProps) {
+export default function PageHero({ title, subtitle, image }: PageHeroProps) {
     const dark = Boolean(image);
 
     return (
@@ -41,12 +39,6 @@ export default function PageHero({ overline, title, subtitle, image }: PageHeroP
                 sx={{ position: 'relative', textAlign: 'center', pt: { xs: 6, md: 8 }, pb: { xs: 4, md: 6 } }}
             >
                 <Typography
-                    variant="overline"
-                    sx={{ color: dark ? BRAND.tealPale : BRAND.tealDark, display: 'block', mb: 1 }}
-                >
-                    {overline}
-                </Typography>
-                <Typography
                     variant="h1"
                     sx={{
                         fontSize: { xs: '2rem', md: '2.75rem' },
@@ -70,7 +62,6 @@ export default function PageHero({ overline, title, subtitle, image }: PageHeroP
                         {subtitle}
                     </Typography>
                 )}
-                <HeadingRule color={dark ? 'rgba(255, 255, 255, 0.75)' : undefined} />
             </Container>
         </Box>
     );

@@ -14,19 +14,14 @@ import {
 } from '@mui/material';
 import {
     ShoppingBasketOutlined,
-    CheckCircleOutline,
-    SailingOutlined,
-    FavoriteBorder,
     AccessTime,
     LocationOnOutlined,
     PhoneOutlined,
     ArrowForward,
 } from '@mui/icons-material';
-import { visuallyHidden } from '@mui/utils';
 import { AdminPrice } from '../lib/types';
 import { STORES, FOUNDED_YEAR } from '../lib/site';
-import { BRAND, CARD_HOVER } from '@/theme';
-import { WaveDivider } from './decor';
+import { BRAND } from '@/theme';
 import PriceCard from './PriceCard';
 import SectionHeading from './SectionHeading';
 import StoreHeader from './StoreHeader';
@@ -36,54 +31,6 @@ import Faq from './Faq';
 import { HolidayHoursBadge, HolidayHoursSection } from './HolidayHours';
 
 const WHITE = '#ffffff';
-
-const USPS = [
-    {
-        icon: SailingOutlined,
-        image: '/img/foto/auktionen.webp',
-        alt: 'Rader av vita fisklådor med färsk fisk på is i en ljus auktionshall',
-        title: 'Direkt från auktionen',
-        text: 'Vi köper in fisk och skaldjur på Göteborgs fiskauktion – dagsfärskt över hela disken.',
-    },
-    {
-        icon: FavoriteBorder,
-        image: '/img/store_front.webp',
-        alt: 'Knallefisks butik i Skene med skylten Färska fisken över hela disken',
-        title: `Familjeägt sedan ${FOUNDED_YEAR}`,
-        text: 'Ett familjeföretag med passion för havet, kvalitet och personlig service i varje möte.',
-    },
-    {
-        icon: ShoppingBasketOutlined,
-        image: '/img/foto/krabba.webp',
-        alt: 'Nykokta krabbor på krossad is',
-        title: 'Beställ online – hämta i butik',
-        text: 'Lägg din beställning på webben så står den packad och klar när du kommer till butiken.',
-    },
-];
-
-const JOURNEY = [
-    {
-        image: '/img/foto/makrill.webp',
-        alt: 'Hel färsk makrill sida vid sida på krossad is',
-        step: 'Havet',
-        title: 'Fångad i Nordsjön & Skagerrak',
-        text: 'Fiskebåtarna från västkusten landar sin fångst tidigt på morgonen – så färskt det bara går.',
-    },
-    {
-        image: '/img/foto/torsk.webp',
-        alt: 'Hel färsk torsk på is i en vit fisklåda på fiskauktionen',
-        step: 'Auktionen',
-        title: 'Handplockat på Göteborgs fiskauktion',
-        text: 'Vi är på plats och väljer själva ut fisken och skaldjuren. Bara det bästa följer med hem.',
-    },
-    {
-        image: '/img/foto/blandat.webp',
-        alt: 'Torsk, makrill, lax, räkor, havskräftor och krabba på krossad is',
-        step: 'Disken',
-        title: 'I vår disk i Borås & Skene',
-        text: 'Samma dag ligger fångsten på is i disken – redo att bli middag, räkmacka eller helgens fest.',
-    },
-];
 
 const IDEAS = [
     {
@@ -269,7 +216,6 @@ const Home = () => {
                             gap: 2,
                             justifyContent: 'center',
                             flexWrap: 'wrap',
-                            mb: { xs: 4, md: 5 },
                         }}
                     >
                         <Button
@@ -302,95 +248,19 @@ const Home = () => {
                         </Button>
                     </Box>
 
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            justifyContent: 'center',
-                            gap: { xs: 1.5, md: 3.5 },
-                            flexWrap: 'wrap',
-                        }}
-                    >
-                        {['Dagsfärskt från auktionen', `Familjeägt sedan ${FOUNDED_YEAR}`, 'Butiker i Borås & Skene'].map(
-                            (item) => (
-                                <Typography
-                                    key={item}
-                                    sx={{
-                                        color: 'rgba(255, 255, 255, 0.88)',
-                                        fontSize: { xs: '0.82rem', md: '0.92rem' },
-                                        fontWeight: 500,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 0.75,
-                                    }}
-                                >
-                                    <CheckCircleOutline sx={{ fontSize: '1.05em' }} />
-                                    {item}
-                                </Typography>
-                            )
-                        )}
-                    </Box>
                 </Container>
 
-                {/* Wave into the page */}
-                <Box sx={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
-                    <WaveDivider fill={BRAND.sand} height={{ xs: 42, md: 72 }} />
-                </Box>
             </Box>
 
             {/* ============ Extra öppettider (seasonal hours) ============ */}
             <HolidayHoursSection />
 
-            {/* ============ USP band ============ */}
-            <Box sx={{ backgroundColor: BRAND.sand, py: { xs: 6, md: 9 }, position: 'relative', overflow: 'hidden' }}>
-                <Container maxWidth="lg">
-                    <Typography component="h2" sx={visuallyHidden}>
-                        Därför Knallefisk
-                    </Typography>
-                    <Box
-                        sx={{
-                            display: 'grid',
-                            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-                            gap: 3,
-                        }}
-                    >
-                        {USPS.map((usp, index) => (
-                            <Reveal key={usp.title} delay={index * 0.1}>
-                                <Card sx={{ height: '100%', overflow: 'hidden', ...CARD_HOVER }}>
-                                    <Box sx={{ position: 'relative', aspectRatio: '16 / 10' }}>
-                                        <Image
-                                            src={usp.image}
-                                            alt={usp.alt}
-                                            fill
-                                            sizes="(max-width: 900px) 100vw, 33vw"
-                                            style={{ objectFit: 'cover' }}
-                                        />
-                                    </Box>
-                                    <CardContent sx={{ p: 3 }}>
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 1 }}>
-                                            <usp.icon sx={{ fontSize: 22, color: BRAND.teal }} />
-                                            <Typography variant="h5" component="h3">
-                                                {usp.title}
-                                            </Typography>
-                                        </Box>
-                                        <Typography sx={{ color: BRAND.muted, fontSize: '0.95rem' }}>
-                                            {usp.text}
-                                        </Typography>
-                                    </CardContent>
-                                </Card>
-                            </Reveal>
-                        ))}
-                    </Box>
-                </Container>
-            </Box>
-
             {/* ============ Featured prices ============ */}
             {showPricesSection && (
                 <>
-                    <WaveDivider fill={WHITE} height={{ xs: 36, md: 56 }} />
-                    <Box sx={{ backgroundColor: WHITE, pt: { xs: 4, md: 5 }, pb: { xs: 7, md: 10 } }}>
+                    <Box sx={{ backgroundColor: WHITE, py: { xs: 7, md: 10 } }}>
                         <Container maxWidth="lg">
                             <SectionHeading
-                                overline="Ur disken"
                                 title="Dagens priser"
                                 subtitle="Ett urval ur disken just nu – priserna uppdateras löpande av oss i butiken."
                             />
@@ -400,19 +270,16 @@ const Home = () => {
                                     display: 'grid',
                                     gridTemplateColumns: {
                                         xs: '1fr',
-                                        sm: 'repeat(2, 1fr)',
-                                        lg: 'repeat(3, 1fr)',
+                                        md: 'repeat(2, 1fr)',
                                     },
-                                    gap: 3,
+                                    gap: 1.5,
+                                    maxWidth: 900,
+                                    mx: 'auto',
                                 }}
                             >
                                 {pricesLoading
-                                    ? Array.from({ length: 3 }).map((_, i) => (
-                                          <Card key={i} sx={{ p: 2.5 }}>
-                                              <Skeleton variant="rounded" height={140} sx={{ mb: 2 }} />
-                                              <Skeleton width="70%" height={28} />
-                                              <Skeleton width="40%" height={34} />
-                                          </Card>
+                                    ? Array.from({ length: 6 }).map((_, i) => (
+                                          <Skeleton key={i} variant="rounded" height={88} />
                                       ))
                                     : featuredPrices.map((price) => (
                                           <PriceCard key={price.id} price={price} />
@@ -435,112 +302,10 @@ const Home = () => {
                 </>
             )}
 
-            {/* ============ From sea to counter ============ */}
-            <Box sx={{ backgroundColor: BRAND.tealTint, py: { xs: 7, md: 10 } }}>
-                <Container maxWidth="lg">
-                    <SectionHeading
-                        overline="Från hav till disk"
-                        title="Så hamnar fisken hos dig"
-                        subtitle="Kort väg från båt till butik – det är hemligheten bakom smaken."
-                    />
-                    <Box
-                        component="ol"
-                        sx={{
-                            listStyle: 'none',
-                            m: 0,
-                            p: 0,
-                            display: 'grid',
-                            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-                            gap: { xs: 3, md: 4 },
-                            position: 'relative',
-                            // dashed route line connecting the three steps on desktop
-                            '&::before': {
-                                content: '""',
-                                display: { xs: 'none', md: 'block' },
-                                position: 'absolute',
-                                top: 'calc(33% - 1px)',
-                                left: '12%',
-                                right: '12%',
-                                borderTop: `2px dashed ${BRAND.tealLight}`,
-                                opacity: 0.6,
-                            },
-                        }}
-                    >
-                        {JOURNEY.map((item, index) => (
-                            <Reveal component="li" key={item.step} delay={index * 0.15} sx={{ position: 'relative' }}>
-                                <Card
-                                    sx={{
-                                        height: '100%',
-                                        overflow: 'hidden',
-                                        ...CARD_HOVER,
-                                        '&:hover img': { transform: 'scale(1.05)' },
-                                    }}
-                                >
-                                    <Box sx={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', backgroundColor: BRAND.tealTint }}>
-                                        <Image
-                                            src={item.image}
-                                            alt={item.alt}
-                                            fill
-                                            sizes="(max-width: 900px) 100vw, 33vw"
-                                            style={{ objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                                        />
-                                        <Box
-                                            sx={{
-                                                position: 'absolute',
-                                                top: 14,
-                                                left: 14,
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                gap: 1,
-                                                pl: 0.5,
-                                                pr: 1.5,
-                                                py: 0.5,
-                                                borderRadius: 999,
-                                                backgroundColor: 'rgba(255, 255, 255, 0.92)',
-                                                backdropFilter: 'blur(6px)',
-                                                fontFamily: 'var(--font-poppins), Poppins, sans-serif',
-                                                fontWeight: 700,
-                                                fontSize: '0.8rem',
-                                                color: BRAND.tealDarker,
-                                            }}
-                                        >
-                                            <Box
-                                                component="span"
-                                                sx={{
-                                                    width: 24,
-                                                    height: 24,
-                                                    borderRadius: '50%',
-                                                    backgroundColor: BRAND.coral,
-                                                    color: WHITE,
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    fontSize: '0.75rem',
-                                                }}
-                                            >
-                                                {index + 1}
-                                            </Box>
-                                            {item.step}
-                                        </Box>
-                                    </Box>
-                                    <CardContent sx={{ p: 3 }}>
-                                        <Typography variant="h5" component="h3" sx={{ mb: 1 }}>
-                                            {item.title}
-                                        </Typography>
-                                        <Typography sx={{ color: BRAND.muted, fontSize: '0.95rem' }}>{item.text}</Typography>
-                                    </CardContent>
-                                </Card>
-                            </Reveal>
-                        ))}
-                    </Box>
-                </Container>
-            </Box>
-
             {/* ============ Ideas (photo cards) ============ */}
             <Box sx={{ backgroundColor: WHITE, py: { xs: 7, md: 10 } }}>
                 <Container maxWidth="lg">
                     <SectionHeading
-                        overline="Inspiration"
                         title="Perfekt till helgen"
                         subtitle="Några favoriter som våra kunder kommer tillbaka för – beställ i förväg så står det klart."
                     />
@@ -644,16 +409,6 @@ const Home = () => {
                     >
                         <Box sx={{ position: 'relative' }}>
                             <Box
-                                aria-hidden
-                                sx={{
-                                    position: 'absolute',
-                                    inset: { xs: '16px -10px -16px 10px', md: '24px -16px -24px 16px' },
-                                    borderRadius: 4,
-                                    backgroundColor: BRAND.tealPale,
-                                    zIndex: 0,
-                                }}
-                            />
-                            <Box
                                 component="img"
                                 src="/img/store_front.webp"
                                 alt="Knallefisks butik i Skene med skylten Färska fisken över hela disken"
@@ -663,15 +418,11 @@ const Home = () => {
                                     height: 'auto',
                                     borderRadius: 4,
                                     display: 'block',
-                                    boxShadow: '0 16px 48px rgba(23, 49, 58, 0.18)',
                                 }}
                             />
                         </Box>
 
                         <Box>
-                            <Typography variant="overline" sx={{ color: BRAND.tealDark, display: 'block', mb: 1 }}>
-                                Vår historia
-                            </Typography>
                             <Typography variant="h2" component="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 2.5 }}>
                                 Familjeägt sedan {FOUNDED_YEAR}
                             </Typography>
@@ -685,31 +436,6 @@ const Home = () => {
                                 hos oss får du alltid kvalitet, kunskap och ett vänligt bemötande.
                             </Typography>
 
-                            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', justifyContent: 'start', columnGap: { xs: 3, md: 5 }, mb: 4 }}>
-                                {[
-                                    { value: '20+', label: 'år i branschen' },
-                                    { value: '2', label: 'butiker i Sjuhärad' },
-                                    { value: '100%', label: 'färskt från auktionen' },
-                                ].map((stat) => (
-                                    <Box key={stat.label}>
-                                        <Typography
-                                            sx={{
-                                                fontFamily: 'var(--font-poppins), Poppins, sans-serif',
-                                                fontWeight: 800,
-                                                fontSize: { xs: '1.75rem', md: '2.1rem' },
-                                                color: BRAND.teal,
-                                                lineHeight: 1,
-                                            }}
-                                        >
-                                            {stat.value}
-                                        </Typography>
-                                        <Typography sx={{ color: BRAND.muted, fontSize: '0.88rem', mt: 0.5 }}>
-                                            {stat.label}
-                                        </Typography>
-                                    </Box>
-                                ))}
-                            </Box>
-
                             <Button component={Link} href="/om_oss" variant="outlined" endIcon={<ArrowForward />}>
                                 Läs mer om oss
                             </Button>
@@ -722,7 +448,6 @@ const Home = () => {
             <Box sx={{ backgroundColor: WHITE, py: { xs: 7, md: 10 } }}>
                 <Container maxWidth="lg">
                     <SectionHeading
-                        overline="Här finns vi"
                         title="Våra butiker"
                         subtitle="Två butiker i Sjuhärad – samma färska fisk och samma familj bakom disken."
                     />
@@ -796,7 +521,6 @@ const Home = () => {
             <Box sx={{ backgroundColor: BRAND.sand, py: { xs: 7, md: 10 } }}>
                 <Container maxWidth="lg">
                     <SectionHeading
-                        overline="Ur vår disk"
                         title="Färskt varje dag"
                         subtitle="Ett smakprov på det vi dukar upp i disken – följ gärna med bakom kulisserna."
                     />
@@ -851,7 +575,6 @@ const Home = () => {
             <Box sx={{ backgroundColor: WHITE, py: { xs: 7, md: 10 } }}>
                 <Container maxWidth="md">
                     <SectionHeading
-                        overline="Frågor & svar"
                         title="Vanliga frågor"
                         subtitle="Det här undrar våra kunder oftast – fråga oss gärna i butiken också."
                     />
@@ -859,62 +582,6 @@ const Home = () => {
                 </Container>
             </Box>
 
-            {/* ============ CTA band ============ */}
-            <WaveDivider fill={BRAND.tealDark} height={{ xs: 36, md: 56 }} />
-            <Box
-                sx={{
-                    background: `linear-gradient(135deg, ${BRAND.tealDark} 0%, ${BRAND.teal} 100%)`,
-                    position: 'relative',
-                    overflow: 'hidden',
-                    py: { xs: 7, md: 9 },
-                }}
-            >
-                {/* The sea again, faint under a teal tint */}
-                <BackgroundVideo src="/video/havet.mp4" poster="/img/havet_poster.jpg" opacity={0.22} />
-                <Container maxWidth="md" sx={{ position: 'relative', textAlign: 'center', color: WHITE }}>
-                    <Typography variant="h2" component="h2" sx={{ color: WHITE, fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 2 }}>
-                        Beställ till helgen redan idag
-                    </Typography>
-                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.96)', fontSize: { xs: '1rem', md: '1.1rem' }, mb: 4, maxWidth: 560, mx: 'auto' }}>
-                        Skicka din beställning online så packar vi den färsk och klar –
-                        du hämtar och betalar i butiken.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <Button
-                            component={Link}
-                            href="/bestall_online"
-                            variant="contained"
-                            size="large"
-                            startIcon={<ShoppingBasketOutlined />}
-                            sx={{
-                                backgroundColor: WHITE,
-                                color: BRAND.tealDark,
-                                '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.9)' },
-                            }}
-                        >
-                            Beställ online
-                        </Button>
-                        <Button
-                            component={Link}
-                            href="/kontakta_oss"
-                            variant="outlined"
-                            size="large"
-                            sx={{
-                                color: WHITE,
-                                borderColor: 'rgba(255, 255, 255, 0.75)',
-                                borderWidth: 2,
-                                '&:hover': {
-                                    borderColor: WHITE,
-                                    borderWidth: 2,
-                                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                                },
-                            }}
-                        >
-                            Kontakta oss
-                        </Button>
-                    </Box>
-                </Container>
-            </Box>
         </Box>
     );
 };

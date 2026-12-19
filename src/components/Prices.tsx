@@ -6,7 +6,6 @@ import {
     Box,
     Container,
     Typography,
-    Card,
     Chip,
     Skeleton,
     Alert,
@@ -67,7 +66,6 @@ const Prices = () => {
     return (
         <Box sx={{ backgroundColor: BRAND.sand }}>
             <PageHero
-                overline="Aktuella priser"
                 title="Våra priser"
                 subtitle="Priserna uppdateras löpande av oss i butiken och kan variera med dagens tillgång på Göteborgs fiskauktion."
                 image="/img/bild1.webp"
@@ -96,16 +94,14 @@ const Prices = () => {
                     <Box
                         sx={{
                             display: 'grid',
-                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
-                            gap: 3,
+                            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                            gap: 1.5,
+                            maxWidth: 900,
+                            mx: 'auto',
                         }}
                     >
                         {Array.from({ length: 6 }).map((_, i) => (
-                            <Card key={i} sx={{ p: 2.5 }}>
-                                <Skeleton variant="rounded" height={150} sx={{ mb: 2 }} />
-                                <Skeleton width="70%" height={28} />
-                                <Skeleton width="40%" height={34} />
-                            </Card>
+                            <Skeleton key={i} variant="rounded" height={88} />
                         ))}
                     </Box>
                 ) : prices.length === 0 ? (
@@ -177,8 +173,10 @@ const Prices = () => {
                         <Box
                             sx={{
                                 display: 'grid',
-                                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
-                                gap: 3,
+                                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                                gap: 1.5,
+                                maxWidth: 900,
+                                mx: 'auto',
                             }}
                         >
                             {visiblePrices.map((price) => (
