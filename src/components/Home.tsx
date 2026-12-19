@@ -131,7 +131,7 @@ const HOME_FAQ = [
     },
     {
         q: 'Säljer ni skaldjur till fest och högtider?',
-        a: 'Ja – räkor, krabba, hummer, havskräftor och musslor. Inför midsommar, kräftskiva, nyår och jul rekommenderar vi att beställa i god tid.',
+        a: 'Ja – räkor, krabba, hummer, havskräftor och musslor. Inför midsommar, kräftskiva och nyår rekommenderar vi att beställa i god tid.',
     },
 ];
 
@@ -337,7 +337,7 @@ const Home = () => {
                 </Box>
             </Box>
 
-            {/* ============ Julöppettider (seasonal hours) ============ */}
+            {/* ============ Extra öppettider (seasonal hours) ============ */}
             <HolidayHoursSection />
 
             {/* ============ USP band ============ */}
